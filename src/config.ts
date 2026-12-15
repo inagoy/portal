@@ -178,7 +178,8 @@ export const musicProjectsPageContent: MusicProjectPageContent = {
       source: "kamehouse"
     },
     {
-      title: "yo soy maría",
+      title: "yo soy maría (noches de latinaje)",
+      slug: "yo-soy-maria",
       artist: "cazzu",
       roles: ["editing", "mixingAssistant"],
       image: "https://img.youtube.com/vi/5VSUkR3Deoc/hqdefault.jpg",
@@ -189,7 +190,8 @@ export const musicProjectsPageContent: MusicProjectPageContent = {
       source: "kamehouse"
     },
     {
-      title: "si una vez ft. a.b. quintanilla",
+      title: "si una vez ft. a.b. quintanilla (noches de latinaje)",
+      slug: "si-una-vez-ft-a-b-quintanilla",
       artist: "cazzu",
       roles: ["editing", "mixingAssistant"],
       image: "https://img.youtube.com/vi/VHtm7bxLaF0/hqdefault.jpg",
@@ -211,7 +213,8 @@ export const musicProjectsPageContent: MusicProjectPageContent = {
       source: "kamehouse"
     },
     {
-      title: "calisto ii (live)",
+      title: "calisto II (sesión en c.c. richards)",
+      slug: "calisto-ii-live",
       artist: "calisto",
       roles: ["editing", "mixing", "mastering"],
       image: "https://i.scdn.co/image/ab67616d00001e02db5ccd8b02f3e4be25a4b704",
@@ -393,8 +396,8 @@ const slugify = (value: string) =>
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/(^-|-$)/g, "");
 
-export const getMusicProjectSlug = (project: Pick<MusicProjectPageContent["projects"][number], "title">) =>
-  slugify(project.title);
+export const getMusicProjectSlug = (project: Pick<MusicProjectPageContent["projects"][number], "title" | "slug">) =>
+  project.slug ?? slugify(project.title);
 
 export const getSoftwareProjectSlug = (project: Pick<SoftwareProject, "name">) =>
   slugify(project.name);

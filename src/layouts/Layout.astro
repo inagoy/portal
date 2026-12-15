@@ -38,9 +38,9 @@ const enHref = withLangPath(url, 'en');
   }
 
   :root {
-    --bg: #fff;
+    --bg: #f7f6f2;
     --title-bg: transparent;
-    --paper: #fff;
+    --paper: var(--bg);
     --text: #111;
     --text-strong: #000;
     --muted: #686868;
@@ -543,7 +543,7 @@ const enHref = withLangPath(url, 'en');
     padding-block: 1rem;
   }
 
-  .section-heading h2 {
+  .section-heading :is(h1, h2) {
     font-size: clamp(1.35rem, 2vw, 2rem);
     font-weight: 500;
     letter-spacing: 0.035em;
@@ -635,7 +635,7 @@ const enHref = withLangPath(url, 'en');
       padding-block: 0.8rem;
     }
 
-    .section-heading h2 {
+    .section-heading :is(h1, h2) {
       font-size: clamp(1.3rem, 6vw, 1.75rem);
       line-height: 1;
     }

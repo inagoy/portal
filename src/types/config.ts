@@ -85,6 +85,7 @@ export type Project = {
 };
 
 export type MusicProject = Omit<Project, 'description'> & {
+  slug?: string;
   artist?: string;
   roles: ProjectRole[];
   artistRoles?: ProjectArtistRole[];

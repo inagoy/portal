@@ -35,11 +35,11 @@ const projectGroups = musicProjectsPageContent.projects.reduce<ProjectGroup[]>((
 ---
 
 <Layout seo={musicProjectsPageContent.seo} lang={lang}>
-  <section class="page archive-page pt-8 sm:pt-10">
-    <div class="page-header portfolio-header">
-      <h1 class="page-title">{t.headings.music_portfolio}</h1>
-      <p class="muted mt-3 text-sm sm:mt-4 sm:text-base">{musicProjectsPageContent.subtitle}</p>
-    </div>
+  <section class="page portfolio-section archive-page">
+    <header class="section-heading archive-heading">
+      <h1>{t.headings.music_portfolio}</h1>
+      <p class="muted">{musicProjectsPageContent.subtitle}</p>
+    </header>
     <div class="archive-list grid grid-cols-1">
       {
         projectGroups.map((group, index) => (
@@ -73,12 +73,19 @@ const projectGroups = musicProjectsPageContent.projects.reduce<ProjectGroup[]>((
 <style>
   .archive-page {
     max-width: 76rem;
+    padding-bottom: clamp(2.5rem, 5vw, 5rem);
   }
 
-  .page-header.portfolio-header {
+  .section-heading.archive-heading {
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.5rem 1.5rem;
     margin-bottom: 1.5rem;
-    border-bottom: 1px solid var(--line);
-    padding-bottom: 1.25rem;
+  }
+
+  .archive-heading p {
+    font-size: 0.84rem;
+    line-height: 1.35;
   }
 
   .archive-list {
@@ -105,12 +112,12 @@ const projectGroups = musicProjectsPageContent.projects.reduce<ProjectGroup[]>((
     margin-bottom: 0;
   }
 
-  .archive-interlude + .kamehouse-group {
-    margin-top: 0;
+  .archive-interlude {
+    border-bottom: 1px solid var(--line);
   }
 
-  .archive-interlude + .kamehouse-group .kamehouse-label {
-    display: none;
+  .archive-interlude + .kamehouse-group {
+    margin-top: 0;
   }
 
   .kamehouse-label {
@@ -145,9 +152,6 @@ const projectGroups = musicProjectsPageContent.projects.reduce<ProjectGroup[]>((
 
     .kamehouse-group::before {
       left: 1.5rem;
-    }
-    .page-header.portfolio-header {
-      margin-bottom: 2rem;
     }
   }
 </style>
