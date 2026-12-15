@@ -211,6 +211,15 @@ export const musicProjectsPageContent: MusicProjectPageContent = {
       source: "kamehouse"
     },
     {
+      title: "calisto ii (live)",
+      artist: "calisto",
+      roles: ["editing", "mixing", "mastering"],
+      image: "https://i.scdn.co/image/ab67616d00001e02db5ccd8b02f3e4be25a4b704",
+      year: "2026",
+      url: "https://open.spotify.com/album/14A8dEgKYAuvruOmTCukaf",
+      type: "album"
+    },
+    {
       title: "red bull symphonic",
       artist: "trueno",
       roles: ["editingAssistant", "mixingAssistant"],
@@ -231,15 +240,6 @@ export const musicProjectsPageContent: MusicProjectPageContent = {
       collaborators: ["marianoBilinkis"],
       type: "single",
       source: "kamehouse"
-    },
-    {
-      title: "calisto ii (live)",
-      artist: "calisto",
-      roles: ["editing", "mixing", "mastering"],
-      image: "https://i.scdn.co/image/ab67616d00001e02db5ccd8b02f3e4be25a4b704",
-      year: "2026",
-      url: "https://open.spotify.com/album/14A8dEgKYAuvruOmTCukaf",
-      type: "ep"
     },
     {
       title: "no ficción ft. iuio (en vivo)",

@@ -42,7 +42,7 @@ const projectGroups = musicProjectsPageContent.projects.reduce<ProjectGroup[]>((
     </div>
     <div class="archive-list grid grid-cols-1">
       {
-        projectGroups.map((group) => (
+        projectGroups.map((group, index) => (
           group.source === "kamehouse" ? (
             <div class="kamehouse-group">
               <p class="kamehouse-label">{kamehouseLabel}</p>
@@ -51,6 +51,13 @@ const projectGroups = musicProjectsPageContent.projects.reduce<ProjectGroup[]>((
                   <ProjectCard {...project} lang={lang} compact />
                 ))}
               </div>
+            </div>
+          ) : projectGroups[index - 1]?.source === "kamehouse" &&
+              projectGroups[index + 1]?.source === "kamehouse" ? (
+            <div class="archive-interlude">
+              {group.projects.map((project) => (
+                <ProjectCard {...project} lang={lang} />
+              ))}
             </div>
           ) : (
             group.projects.map((project) => (
@@ -92,6 +99,18 @@ const projectGroups = musicProjectsPageContent.projects.reduce<ProjectGroup[]>((
     width: 1px;
     background: var(--line);
     pointer-events: none;
+  }
+
+  .kamehouse-group:has(+ .archive-interlude) {
+    margin-bottom: 0;
+  }
+
+  .archive-interlude + .kamehouse-group {
+    margin-top: 0;
+  }
+
+  .archive-interlude + .kamehouse-group .kamehouse-label {
+    display: none;
   }
 
   .kamehouse-label {

@@ -10,9 +10,11 @@ interface Props {
   lang: Lang;
   compact?: boolean;
   priority?: boolean;
+  featured?: boolean;
+  desktopImage?: string;
 }
 
-const { project, lang, compact = false, priority = false } = Astro.props;
+const { project, lang, compact = false, priority = false, featured = false, desktopImage } = Astro.props;
 const t = getStrings(lang);
 const roles = project.roles.map((role) => t.labels.roles[role] ?? role).join(" · ");
 const detailUrl = `/${lang}/music-projects/${getMusicProjectSlug(project)}`;
@@ -20,20 +22,21 @@ const isYouTubeThumbnail = getInlineMedia(project.url)?.platform === "youtube";
 ---
 
 <a
-  class:list={["music-grid-card", { compact }]}
+  class:list={["music-grid-card", { compact, featured }]}
   href={detailUrl}
   aria-label={`${project.artist ? `${project.artist}, ` : ""}${project.title} — ${roles}`}
 >
-  <div class:list={["card-image", { "youtube-thumbnail": isYouTubeThumbnail }]}>
+  <picture class:list={["card-image", { "youtube-thumbnail": isYouTubeThumbnail }]}>
+    {desktopImage && <source media="(min-width: 761px)" srcset={desktopImage} />}
     <img
       src={project.image}
       alt={`${project.artist ? `${project.artist} — ` : ""}${project.title}`}
       loading={priority ? "eager" : "lazy"}
       fetchpriority={priority ? "high" : undefined}
       decoding="async"
-      style={`object-position: ${project.imagePosition ?? "center"}`}
+      style={project.imagePosition && `object-position: ${project.imagePosition}`}
     />
-  </div>
+  </picture>
   <div class="card-heading">
     <div>
       {project.artist && <p class="artist">{project.artist}</p>}
@@ -51,6 +54,7 @@ const isYouTubeThumbnail = getInlineMedia(project.url)?.platform === "youtube";
   }
 
   .card-image {
+    display: block;
     aspect-ratio: 1;
     overflow: hidden;
     background: var(--soft);
@@ -131,6 +135,25 @@ const isYouTubeThumbnail = getInlineMedia(project.url)?.platform === "youtube";
   .compact .role,
   .compact .card-heading span {
     font-size: 0.84rem;
+  }
+
+  @media (min-width: 761px) {
+    .featured .card-image {
+      aspect-ratio: 16 / 10;
+    }
+
+    .featured img {
+      object-position: center 42%;
+    }
+
+    .featured .youtube-thumbnail img {
+      clip-path: none;
+    }
+
+    /* YouTube's SD thumbnail includes black bars in the file. */
+    .featured source[srcset$="/sddefault.jpg"] + img {
+      scale: 1.2;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {

@@ -81,7 +81,7 @@ export type Project = {
   year: string;
   url: string;
   embedUrl?: string;
-  type?: 'album' | 'ep' | 'single' | 'audiovisual';
+  type?: 'album' | 'single' | 'audiovisual';
 };
 
 export type MusicProject = Omit<Project, 'description'> & {

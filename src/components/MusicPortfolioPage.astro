@@ -17,13 +17,15 @@ const { lang } = Astro.props;
 const home = getHomePageContent(lang);
 const allMusicProjects = getMusicProjectsPageContent(lang).projects;
 const musicProjects = [
-  "like a virgin (en vivo)",
-  "cuando el agua hirviendo ( en vivo desde colombia)",
-  "red bull symphonic",
-  "no ficción ft. iuio (en vivo)",
-  "otro idioma",
-  "amuleto",
-].flatMap((title) => allMusicProjects.filter((project) => project.title === title));
+  ["like a virgin (en vivo)", "https://i.ytimg.com/vi/uyY8fa6Khe0/maxresdefault.jpg"],
+  ["cuando el agua hirviendo ( en vivo desde colombia)", "https://i.ytimg.com/vi/ZxdLVdS-yr4/maxresdefault.jpg"],
+  ["red bull symphonic", "https://i.scdn.co/image/ab67616d0000b273692872973b6ed31153f0d2eb"],
+  ["no ficción ft. iuio (en vivo)", "https://i.ytimg.com/vi/xaK70wtFhzA/sddefault.jpg"],
+  ["otro idioma"],
+  ["amuleto", "https://i.scdn.co/image/ab67616d0000b273262bef791f1b56d5f3c139ef"],
+].flatMap(([title, desktopImage]) =>
+  allMusicProjects.filter((project) => project.title === title).map((project) => ({ project, desktopImage })),
+);
 const audioProjects = getAudioSoftwareProjects(lang).slice(0, 2);
 const labels = lang === "es"
   ? {
@@ -60,7 +62,9 @@ const labels = lang === "es"
       <a class="text-link" href={`/${lang}/music-projects`}>{labels.all} →</a>
     </div>
     <div class="project-grid music-featured-grid">
-      {musicProjects.map((project, index) => <MusicGridCard project={project} lang={lang} priority={index === 0} />)}
+      {musicProjects.map(({ project, desktopImage }, index) => (
+        <MusicGridCard project={project} lang={lang} priority={index === 0} featured desktopImage={desktopImage} />
+      ))}
     </div>
   </section>
 
@@ -87,9 +91,15 @@ const labels = lang === "es"
 </Layout>
 
 <style>
+  @media (min-width: 761px) {
+    #work,
+    #audio-projects {
+      max-width: 76rem;
+    }
+  }
+
   .music-audio-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    max-width: 58rem;
   }
 
   @media (max-width: 480px) {

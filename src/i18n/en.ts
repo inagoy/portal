@@ -86,7 +86,6 @@ export const en = {
     },
     types: {
       album: 'album',
-      ep: 'EP',
       single: 'single',
       audiovisual: 'audiovisual',
     },
