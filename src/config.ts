@@ -135,6 +135,16 @@ export const musicProjectsPageContent: MusicProjectPageContent = {
   subtitle: "algunos proyectos en los que trabajé",
   projects: [
     {
+      title: "cariñito (noches de latinaje)",
+      artist: "cazzu",
+      roles: ["editing", "mixingAssistant"],
+      image: "https://img.youtube.com/vi/TzD3SJMiEKY/hqdefault.jpg",
+      year: "2026",
+      url: "https://www.youtube.com/watch?v=TzD3SJMiEKY",
+      type: "single",
+      source: "kamehouse"
+    },
+    {
       title: "cuando el agua hirviendo ( en vivo desde colombia)",
       artist: "milo j, silvana estrada",
       roles: ["editing", "mixingAssistant"],
@@ -221,6 +231,15 @@ export const musicProjectsPageContent: MusicProjectPageContent = {
       collaborators: ["marianoBilinkis"],
       type: "single",
       source: "kamehouse"
+    },
+    {
+      title: "calisto ii (live)",
+      artist: "calisto",
+      roles: ["editing", "mixing", "mastering"],
+      image: "https://i.scdn.co/image/ab67616d00001e02db5ccd8b02f3e4be25a4b704",
+      year: "2026",
+      url: "https://open.spotify.com/album/14A8dEgKYAuvruOmTCukaf",
+      type: "ep"
     },
     {
       title: "no ficción ft. iuio (en vivo)",
